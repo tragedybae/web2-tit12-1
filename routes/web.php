@@ -7,8 +7,19 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
 
 // เเสดงหน้าฟอร์มเพิ่มสินค้า
-Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
-
+Route::get('/products/create',[ProductController::class,'create'])->name('products.create');
 // สั่งให้สร้างข้อมูลสินค้าใหม่ในฐานข้อมูล
 Route::post('/products', [ProductController::class, 'store'])
     ->name('products.store');
+
+// สั่งเปิดหน้าฟอร์มเเก้ไข
+Route::get('/products/{products}/edit',[ProductController::class,'edit'])
+    ->name('products.edit');
+
+// สั่งให้นำข้อมูลไปเเก้ไขในฐานข้อมูล
+Route::put('/products/{products}/update',[ProductController::class,'update'])
+    ->name('products.update');
+
+// สั่งให้ลบข้อมูล
+Route::get('/products/{product}',[ProductController::class,'delete'])
+    ->name('products.delete');
